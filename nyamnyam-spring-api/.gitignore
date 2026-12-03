@@ -1,0 +1,11 @@
+/target/
+/.idea/
+/.settings/
+/.classpath
+/.project
+*.log
+.env
+
+/dist/
+__pycache__/
+*.pyc

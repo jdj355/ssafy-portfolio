@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>식단 상세 · 냠냠코치</title>
+  <meta name="description" content="식단 분석을 활용한 개인 맞춤형 건강 코칭 서비스, 냠냠코치">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/diet.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container page" id="detail">
+    <div class="page-head">
+      <div>
+        <h1 id="title"></h1>
+        <p class="sub" id="sub"></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-quiet btn-sm" href="diets.html">목록</a>
+        <a class="btn btn-line btn-sm" id="shareBtn" href="#">리뷰 게시판에 공유</a>
+        <a class="btn btn-ink btn-sm" id="editBtn" href="#">수정</a>
+        <button type="button" class="btn btn-danger-line btn-sm" id="deleteBtn">삭제</button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="sheet">
+          <div class="sheet-title">먹은 음식</div>
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead><tr><th>음식</th><th class="num">인분</th><th class="num">kcal</th><th class="num">단백질</th><th class="num">탄수화물</th><th class="num">지방</th></tr></thead>
+              <tbody id="foodRows"></tbody>
+              <tfoot><tr id="foodTotal"></tr></tfoot>
+            </table>
+          </div>
+          <div id="memo"></div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-title">코멘트</div>
+          <ul class="note-list" id="notes"></ul>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="sheet">
+          <div class="sheet-title">분석 점수 <small>칼로리 40 + 비율 60</small></div>
+          <div class="score-box" id="scoreBox"></div>
+          <div class="mt-4" id="kcalLine"></div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-title">탄·단·지 비율 <small>바깥: 이 식사 · 안쪽: 목표</small></div>
+          <div class="ratio-wrap">
+            <div class="donut"><canvas id="ratioChart" role="img" aria-label="탄수화물, 단백질, 지방 비율 도넛 차트"></canvas></div>
+            <table class="ledger ratio-table">
+              <thead><tr><th>영양소</th><th class="num">이 식사</th><th class="num">목표</th><th class="num">차이</th></tr></thead>
+              <tbody id="ratioRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <!-- core -->
+  <script src="js/core/store.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/ui.js"></script>
+  <!-- service -->
+  <script src="js/service/foodService.js"></script>
+  <script src="js/service/userService.js"></script>
+  <script src="js/service/dietService.js"></script>
+  <script src="js/service/challengeService.js"></script>
+  <script src="js/service/boardService.js"></script>
+  <script src="js/service/coachService.js"></script>
+  <script src="js/core/layout.js"></script>
+  <script src="js/core/app.js"></script>
+  <!-- page -->
+  <script src="js/pages/diet-detail.js"></script>
+</body>
+</html>

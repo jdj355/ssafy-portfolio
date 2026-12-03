@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.diet.model.dao.DietDao">
+    <sql id="columns">
+        diet_id AS id, user_id, diet_date AS date, meal_type AS type
+    </sql>
+
+    <select id="list" resultType="Diet">
+        SELECT <include refid="columns"/>
+        FROM diet WHERE user_id = #{userId}
+        ORDER BY diet_date DESC, diet_id DESC
+    </select>
+
+    <select id="select" resultType="Diet">
+        SELECT <include refid="columns"/>
+        FROM diet WHERE diet_id = #{id} AND user_id = #{userId}
+    </select>
+
+    <!-- 식단 1건에 속한 음식들. 영양소 값은 기준 중량당 값입니다. -->
+    <select id="foods" resultType="DietFood">
+        SELECT f.food_id, f.food_name AS name, f.reference_amount_g, f.reference_amount_assumed,
+               f.calories, f.protein, f.carbs, f.fat, df.amount_g
+        FROM diet_food df
+        JOIN food f ON df.food_id = f.food_id
+        WHERE df.diet_id = #{id}
+        ORDER BY df.diet_food_id
+    </select>
+
+    <!-- AUTO_INCREMENT 결과를 Diet.id에 넣습니다. 다음 음식 저장에 사용합니다. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO diet (user_id, diet_date, meal_type)
+        VALUES (#{userId}, #{date}, #{type})
+    </insert>
+
+    <update id="update">
+        UPDATE diet SET diet_date = #{date}, meal_type = #{type}
+        WHERE diet_id = #{id} AND user_id = #{userId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM diet WHERE diet_id = #{id} AND user_id = #{userId}
+    </delete>
+
+    <delete id="deleteFoods">
+        DELETE FROM diet_food WHERE diet_id = #{id}
+    </delete>
+
+    <insert id="insertFood">
+        INSERT INTO diet_food (diet_id, food_id, amount_g)
+        VALUES (#{id}, #{food.foodId}, #{food.amountG})
+    </insert>
+</mapper>

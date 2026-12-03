@@ -1,0 +1,60 @@
+### Swagger 사용을 권장합니다. HTTP Client 도구에서는 세션 쿠키 저장 기능을 켜세요.
+@base = http://localhost:8080
+@dietId = 1
+
+### 1. 회원가입
+POST {{base}}/api/users
+Content-Type: application/json
+
+{"userId":"ssafy01","password":"study1234","name":"김싸피","age":25,"height":170,"weight":65,"smoking":"N","drinking":"N","diseaseList":["고혈압"],"address":"서울"}
+
+### 2. 로그인 — 응답의 JSESSIONID 쿠키 유지
+POST {{base}}/api/users/login
+Content-Type: application/json
+
+{"userId":"ssafy01","password":"study1234"}
+
+### 3. 내 정보
+GET {{base}}/api/users/me
+
+### 4. 음식 검색
+GET {{base}}/api/foods?keyword=김밥
+
+### 5. 음식 상세
+GET {{base}}/api/foods/1
+
+### 6. 식단 등록 — 응답 id로 위 dietId 변수를 바꾸세요.
+POST {{base}}/api/diets
+Content-Type: application/json
+
+{"date":"2026-11-13","type":"점심","foods":[{"foodId":1,"amountG":150},{"foodId":2,"amountG":100}]}
+
+### 7. 목록
+GET {{base}}/api/diets
+
+### 8. 상세
+GET {{base}}/api/diets/{{dietId}}
+
+### 9. 분석
+GET {{base}}/api/diets/{{dietId}}/analysis
+
+### 10. 수정
+PUT {{base}}/api/diets/{{dietId}}
+Content-Type: application/json
+
+{"date":"2026-11-13","type":"저녁","foods":[{"foodId":1,"amountG":200}]}
+
+### 11. 회원 수정 — 빈 비밀번호는 기존 값 유지
+PUT {{base}}/api/users/me
+Content-Type: application/json
+
+{"password":"","name":"김싸피","age":25,"height":170,"weight":66,"smoking":"N","drinking":"N","diseaseList":[],"address":"서울"}
+
+### 12. 식단 삭제
+DELETE {{base}}/api/diets/{{dietId}}
+
+### 13. 로그아웃
+POST {{base}}/api/users/logout
+
+### 14. 다시 로그인한 뒤 회원탈퇴
+DELETE {{base}}/api/users/me

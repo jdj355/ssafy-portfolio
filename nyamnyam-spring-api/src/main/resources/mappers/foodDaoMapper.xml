@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.diet.model.dao.FoodDao">
+    <sql id="foodColumns">
+        food_id, food_name AS name, reference_amount_g, reference_amount_assumed,
+        calories, protein, carbs, fat
+    </sql>
+
+    <select id="select" resultType="Food">
+        SELECT <include refid="foodColumns"/>
+        FROM food WHERE food_id = #{foodId}
+    </select>
+
+    <select id="search" resultType="Food">
+        SELECT <include refid="foodColumns"/>
+        FROM food
+        <where>
+            <if test="keyword != null and keyword != ''">
+                food_name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY food_id
+        LIMIT 30
+    </select>
+</mapper>

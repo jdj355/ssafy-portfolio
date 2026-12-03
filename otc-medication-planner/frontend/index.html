@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>복약 플래너</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">💊 일반의약품 복약 플래너</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="chat">대화</button>
+      <button class="tab" data-view="plans">계획 관리</button>
+      <button class="tab" data-view="logs">실행 로그</button>
+    </nav>
+  </header>
+  <div class="disclaimer" id="disclaimer">⚠️ 이 서비스는 식약처 공공데이터(e약은요 · DUR)와 약국 정보를 정리해 보여 줄 뿐, 의사 · 약사의 진료나 복약지도를 대신하지 않습니다.</div>
+  <div class="banner hidden" id="keyBanner"></div>
+
+  <!-- 대화 -->
+  <main class="view" id="view-chat">
+    <section class="chat-col">
+      <div class="messages" id="messages">
+        <div class="msg bot">증상, 나이, 임신 여부, 지금 먹는 약, 지역, 방문 시각을 알려 주시면 맞는 약과 약국을 찾아 드려요.<br>
+          <span class="hint">예) 7살 아이가 열나는데 토요일 밤 9시에 역삼역 근처에서 살 수 있는 시럽 해열제</span></div>
+      </div>
+      <form class="composer" id="composer">
+        <input id="input" autocomplete="off" placeholder="메시지를 입력하세요" maxlength="1000">
+        <button id="send">보내기</button>
+        <button type="button" class="ghost" id="newSession" title="새 대화">새 대화</button>
+      </form>
+    </section>
+    <aside class="trace-col">
+      <h3>실행 과정</h3>
+      <div class="muted" id="sessionInfo">세션 없음</div>
+      <ol class="trace" id="trace"><li class="muted">메시지를 보내면 단계와 Tool 호출이 여기에 순서대로 표시됩니다.</li></ol>
+    </aside>
+  </main>
+
+  <!-- 계획 관리 -->
+  <main class="view hidden" id="view-plans">
+    <div class="toolbar">
+      <h2>복약 계획</h2>
+      <button class="ghost" id="reloadPlans">새로 고침</button>
+    </div>
+    <div class="banner hidden" id="planNotice"></div>
+    <table class="grid">
+      <thead><tr><th>#</th><th>약</th><th>날짜</th><th>시작</th><th>종료</th><th>약국</th><th>메모</th><th>생성</th><th></th></tr></thead>
+      <tbody id="planRows"></tbody>
+    </table>
+    <details class="add">
+      <summary>직접 추가</summary>
+      <form id="planForm" class="plan-form">
+        <input name="drug_name" placeholder="약 이름" required>
+        <input name="plan_date" type="date" required>
+        <input name="start_time" type="time" required>
+        <input name="end_time" type="time">
+        <input name="pharmacy" placeholder="약국">
+        <input name="memo" placeholder="메모">
+        <button>저장</button>
+      </form>
+    </details>
+  </main>
+
+  <!-- 실행 로그 -->
+  <main class="view hidden" id="view-logs">
+    <div class="logs">
+      <section>
+        <div class="toolbar"><h2>세션</h2><button class="ghost" id="reloadLogs">새로 고침</button></div>
+        <ul class="sessions" id="sessions"></ul>
+      </section>
+      <section>
+        <div class="toolbar"><h2 id="logTitle">상세</h2><button class="danger hidden" id="deleteLog">이 세션 로그 삭제</button></div>
+        <div id="verdicts"></div>
+        <ol class="trace" id="logEvents"></ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

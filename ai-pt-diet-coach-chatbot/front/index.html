@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  index.html — 채팅 화면의 '뼈대' (모든 Step이 이 파일 하나를 함께 씁니다)
+
+  HTML : 화면에 무엇이 있는지 (입력창, 버튼, 말풍선이 들어갈 자리)
+  CSS  : 어떻게 보이는지      → style.css
+  JS   : 어떻게 동작하는지    → script.js, script_v1~v4.js (맨 아래에서 하나만 켭니다)
+
+  JS가 찾아 쓰는 요소는 모두 id가 붙어 있습니다.
+    #user-input     질문 입력창                
+    #send-btn       전송 버튼                  
+    #chat-window    말풍선이 쌓이는 곳         
+    #upload-panel   문서 업로드 영역           
+    #upload-form    업로드 form                
+    #upload-toggle  '문서 추가' 버튼           
+    #upload-status  업로드 결과 메시지          
+    #doc-list       학습된 문서 목록            
+    #profile-panel  내 정보(목표·체중·성별) 입력 영역
+    #goal-buttons   운동 목표 선택 버튼 묶음
+    #weight-input   체중 입력칸
+    #gender-select  성별 선택
+    #suggestions    추천 질문 버튼 묶음
+=====================================================================
+-->
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI PT 식단 코치</title>
+    <!-- 화면 꾸미기는 style.css 한 파일에 모두 들어 있습니다 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ① 헤더: 챗봇 이름 + '문서 추가' 버튼 -->
+        <header class="header">
+            <span>💪 AI PT 식단 코치</span>
+            <button type="button" id="upload-toggle" class="upload-btn">문서 추가</button>
+        </header>
+
+        <!-- ② 업로드 패널 -->
+        <section id="upload-panel" class="upload-panel">
+            <div class="upload-content">
+                <p>새 문서를 업로드하면 챗봇이 해당 내용도 학습합니다.</p>
+                <p class="file-types">지원 형식: .txt, .md, .pdf</p>
+                <!-- action: 파일을 보낼 서버 주소 / method: POST / enctype: 파일을 보낼 때 필요한 형식
+                     name="file" 은 서버(main.py)가 받는 이름과 같아야 합니다 -->
+                <form id="upload-form" action="http://localhost:8000/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" accept=".txt,.md,.pdf" required>
+                    <button type="submit">업로드</button>
+                </form>
+                <p id="upload-status"></p>
+                <p id="doc-list" class="doc-list"></p>
+            </div>
+        </section>
+
+        <!-- ③ 내 정보: 고른 목표·체중·성별은 질문과 함께 서버로 보내집니다 (profile) -->
+        <section id="profile-panel" class="profile-panel">
+            <div id="goal-buttons" class="goal-buttons">
+                <button type="button" class="goal-btn" data-goal="다이어트">🔥 다이어트</button>
+                <button type="button" class="goal-btn" data-goal="벌크업">🏋️ 벌크업</button>
+                <button type="button" class="goal-btn" data-goal="체중 유지">⚖️ 유지</button>
+            </div>
+            <div class="profile-inputs">
+                <input type="number" id="weight-input" placeholder="체중" min="20" max="300">
+                <span>kg</span>
+                <select id="gender-select">
+                    <option value="">성별</option>
+                    <option value="남성">남성</option>
+                    <option value="여성">여성</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ④ 채팅창: JS가 여기에 말풍선(div.message)을 하나씩 추가합니다 -->
+        <main id="chat-window" class="chat-window">
+            <div class="message bot">안녕하세요! AI PT 선생님이에요.
+위에서 운동 목표와 체중을 골라 주시면 목표에 맞는 식단을 추천해 드릴게요 💪</div>
+        </main>
+
+        <!-- ⑤ 추천 질문: 누르면 바로 질문이 전송됩니다 -->
+        <div id="suggestions" class="suggestions">
+            <button type="button" class="suggestion-btn">하루 식단 짜줘</button>
+            <button type="button" class="suggestion-btn">하루 단백질 얼마나 먹어야 해?</button>
+            <button type="button" class="suggestion-btn">운동 후에 뭐 먹어?</button>
+            <button type="button" class="suggestion-btn">닭가슴살 100g 영양성분 알려줘</button>
+        </div>
+
+        <!-- ⑥ 입력 영역: 전송 버튼을 누르면 켜져 있는 script 파일의 sendMessage() 함수가 실행됩니다 -->
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="예) 벌크업 중인데 아침 뭐 먹어?" autocomplete="off">
+            <button type="button" id="send-btn" onclick="sendMessage()">전송</button>
+        </div>
+    </div>
+
+    <!-- <script src="script.js"></script> -->
+    <!-- <script src="script_v1.js"></script> -->
+    <!-- <script src="script_v2.js"></script> -->
+    <!-- <script src="script_v3.js"></script> -->
+    <script src="script_v4.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>냠냠코치 — 식단 노트</title>
+  <meta name="description" content="식단 분석을 활용한 개인 맞춤형 건강 코칭 서비스, 냠냠코치">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container page" id="main">
+    <!-- 비로그인: 소개 -->
+    <section id="guestView" hidden>
+      <div class="row g-5 align-items-center landing">
+        <div class="col-lg-6">
+          <p class="landing-date" id="todayLine"></p>
+          <h1 class="landing-title">먹은 걸 적으면,<br>다음 끼니가 보입니다.</h1>
+          <p class="landing-lead">냠냠코치는 끼니마다 먹은 음식을 적어 두는 식단 노트입니다. 키와 몸무게, 목표에 맞춰 그 끼니가 어땠는지 점수로 알려 주고, 남은 하루를 어떻게 채울지 같이 고민합니다.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-ink" href="signup.html">회원가입</a>
+            <a class="btn btn-line" href="login.html">로그인</a>
+          </div>
+          <p class="small-note mt-3 mb-0">둘러보기용 계정 · 아이디 <code>ssafy</code> / 비밀번호 <code>ssafy1234</code></p>
+        </div>
+        <div class="col-lg-6">
+          <figure class="sample-page" aria-label="식단 기록 예시">
+            <div class="sample-head"><span class="serif">10월 2일 점심</span><span class="tag m-lunch">점심</span></div>
+            <table class="ledger">
+              <tbody>
+                <tr><td>순두부찌개</td><td class="num">220</td></tr>
+                <tr><td>쌀밥 1공기</td><td class="num">313</td></tr>
+                <tr><td>멸치볶음</td><td class="num">100</td></tr>
+              </tbody>
+              <tfoot><tr><td>합계</td><td class="num">633 kcal</td></tr></tfoot>
+            </table>
+            <div class="sample-foot">
+              <p>탄수화물 비율이 높은 편입니다.<br>밥을 2/3 정도로 줄여 보세요.</p>
+              <div class="stamp warn"><b>68</b><span>조정 필요</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <section class="toc" aria-labelledby="tocTitle">
+        <h2 id="tocTitle">이 노트에 들어 있는 것</h2>
+        <ol>
+          <li><span>식단 기록과 끼니별 점수</span><i></i><em>음식 검색, 인분 조절, 탄·단·지 분석</em></li>
+          <li><span>목표 영양소 맞춤 추천</span><i></i><em>칼로리 상한 안에서 단백질 채우기</em></li>
+          <li><span>AI 코치</span><i></i><em>하루 식단 리포트와 운동 시간 계산</em></li>
+          <li><span>챌린지</span><i></i><em>만 보 걷기, 야식 끊기 같이 체크하기</em></li>
+          <li><span>게시판과 팔로우</span><i></i><em>식단 리뷰, 전문가 칼럼, 자유 게시판</em></li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- 로그인: 오늘의 식단 -->
+    <section id="dashView" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="dashTitle">오늘의 식단</h1>
+          <p class="sub" id="dashSub"></p>
+        </div>
+        <div class="actions date-nav">
+          <button type="button" class="btn btn-line btn-sm" id="prevDay">‹ 전날</button>
+          <input type="date" class="form-control form-control-sm" id="datePick" aria-label="날짜 고르기">
+          <button type="button" class="btn btn-line btn-sm" id="nextDay">다음날 ›</button>
+          <button type="button" class="btn btn-quiet btn-sm" id="goToday">오늘로</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <p class="latest-hint" id="latestHint"></p>
+          <div class="sheet" id="kcalBox"></div>
+          <div class="sheet">
+            <div class="sheet-title">끼니별 기록 <a href="diets.html">전체 기록</a></div>
+            <div id="mealList"></div>
+          </div>
+          <div class="sheet">
+            <div class="sheet-title">코치 한마디</div>
+            <div class="advice" id="adviceBox"></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sheet">
+            <div class="sheet-title">최근 7일 <small id="weekNote"></small></div>
+            <div class="chart-box"><canvas id="weekChart" role="img" aria-label="최근 7일 섭취 칼로리 막대그래프"></canvas></div>
+            <p class="small-note mt-2 mb-0">막대를 누르면 그날 기록으로 이동합니다.</p>
+          </div>
+          <div class="sheet">
+            <div class="sheet-title">참여 중인 챌린지 <a href="challenges.html?tab=mine">전체</a></div>
+            <ul class="line-list" id="myChallenges"></ul>
+          </div>
+          <div class="sheet">
+            <div class="sheet-title">게시판 새 글 <a href="board.html">더 보기</a></div>
+            <ul class="line-list" id="recentPosts"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <!-- core -->
+  <script src="js/core/store.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/ui.js"></script>
+  <!-- service -->
+  <script src="js/service/foodService.js"></script>
+  <script src="js/service/userService.js"></script>
+  <script src="js/service/dietService.js"></script>
+  <script src="js/service/challengeService.js"></script>
+  <script src="js/service/boardService.js"></script>
+  <script src="js/service/coachService.js"></script>
+  <script src="js/core/layout.js"></script>
+  <script src="js/core/app.js"></script>
+  <!-- page -->
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

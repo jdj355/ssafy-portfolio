@@ -1,0 +1,85 @@
+/* 식단 기록 · 작성 · 상세 · 추천 */
+
+/* 목록 */
+.table-sheet { padding: 0.4rem 1rem 0.8rem; }
+.diet-table .id-col { width: 3.4rem; }
+.diet-table .food-col { min-width: 12rem; }
+.row-actions { white-space: nowrap; }
+.row-actions .btn { padding: 0.1rem 0.35rem; }
+.text-danger-ink { color: var(--tomato) !important; }
+.filter .form-control-sm, .filter .form-select-sm { font-size: 0.88rem; }
+@media (min-width: 992px) { .filter { position: sticky; top: 1rem; } }
+
+/* 작성 */
+.search-input { padding: 0.7rem 0.85rem; font-size: 1rem; border-color: var(--ink); }
+.manual { border: 1px dashed var(--rule); border-radius: 3px; padding: 0.9rem 0.9rem 0.8rem; margin: 0.4rem 0 0; background: var(--paper); }
+.manual .field { margin-bottom: 0.6rem; }
+.manual .form-label { font-size: 0.76rem; }
+.food-table .food-name { font-weight: 500; }
+.food-table .amount-col { width: 9rem; }
+.no-food td { color: var(--ink-3); text-align: center; padding: 1.6rem 0 !important; font-size: 0.9rem; }
+.stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--rule); border-radius: 3px; background: var(--card); }
+.stepper .step { border: 0; background: none; width: 1.9rem; color: var(--ink-2); font-size: 1rem; line-height: 1; }
+.stepper .step:hover { background: var(--paper-2); color: var(--ink); }
+.stepper .amount {
+  width: 3.2rem; border: 0; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+  text-align: center; font-variant-numeric: tabular-nums; padding: 0.25rem 0; background: transparent; -moz-appearance: textfield;
+}
+.stepper .amount::-webkit-inner-spin-button, .stepper .amount::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.btn-x { border: 0; background: none; color: var(--ink-3); font-size: 1.2rem; line-height: 1; padding: 0.1rem 0.4rem; }
+.btn-x:hover { color: var(--tomato); }
+.err-text { color: var(--tomato); font-size: 0.82rem; margin: 0.4rem 0 0; }
+#foodBox.has-error { border-color: var(--tomato); }
+
+.sticky-side { position: sticky; top: 1rem; }
+.preview-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.ratio-bar { display: flex; height: 10px; background: var(--paper-2); margin-bottom: 0.4rem; }
+.ratio-bar .c { background: var(--c-carb); }
+.ratio-bar .p { background: var(--c-pro); }
+.ratio-bar .f { background: var(--c-fat); }
+.ratio-legend { display: flex; gap: 0.9rem; }
+
+.note-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.note-list li { position: relative; padding: 0.55rem 0 0.55rem 1.1rem; border-top: 1px dashed var(--rule); font-size: 0.92rem; line-height: 1.6; }
+.note-list li::before { content: '—'; position: absolute; left: 0; color: var(--tomato); }
+#notes { margin-top: 0; }
+#notes li:first-child { border-top: 0; padding-top: 0; }
+
+/* 상세 */
+.memo-text { margin: 1rem 0 0; padding: 0.7rem 0.9rem; background: var(--paper); border-left: 3px solid var(--mustard); font-size: 0.92rem; color: var(--ink-2); }
+.score-box { display: flex; align-items: center; gap: 1.6rem; }
+.score-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; margin: 0; flex: 1; }
+.score-parts dt { font-size: 0.76rem; color: var(--ink-3); font-weight: 500; }
+.score-parts dd { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-parts small { font-family: var(--sans); font-size: 0.75rem; color: var(--ink-3); font-weight: 400; margin-left: 0.1rem; }
+.ratio-wrap { display: flex; align-items: center; gap: 1.2rem; }
+.donut { width: 150px; flex-shrink: 0; }
+.ratio-table { font-size: 0.88rem; }
+.ratio-table td { padding: 0.45rem 0.3rem; }
+.ratio-table .bad { color: var(--tomato); font-weight: 700; }
+#kcalLine .meter { height: 8px; overflow: visible; }
+#kcalLine .meter .mark { top: -4px; bottom: -4px; }
+@media (max-width: 575.98px) {
+  .ratio-wrap { flex-direction: column; align-items: stretch; }
+  .donut { width: 170px; margin: 0 auto; }
+  .score-box { gap: 1rem; }
+}
+
+/* 추천 */
+.group-checks .form-check-label { font-size: 0.88rem; }
+.routine { padding-left: 1.2rem; margin-bottom: 0.8rem; font-size: 0.92rem; }
+.routine li { padding: 0.2rem 0; }
+.routine li::marker { color: var(--tomato); font-weight: 700; }
+.save-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.save-row .form-control, .save-row .form-select { width: auto; }
+
+@media (max-width: 575.98px) {
+  .diet-table .id-col { display: none; }
+  .diet-table .food-col { min-width: 0; }
+  .row-actions .btn { padding: 0.1rem 0.2rem; font-size: 0.78rem; }
+  .table-sheet { padding: 0.3rem 0.7rem 0.6rem; }
+}
+.save-row .form-select { min-width: 5.5rem; }
+.group-box summary { cursor: pointer; list-style: revert; }
+.group-box .group-checks { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 0.5rem; }
+.group-box .form-check { margin: 0; }

@@ -1,0 +1,32 @@
+/* AI 코치 */
+
+.report-head { border-bottom: 1px solid var(--ink); padding-bottom: 1rem; margin-bottom: 1.1rem; }
+.report-figs { display: flex; gap: 2rem; margin-top: 0.6rem; flex-wrap: wrap; }
+.report-figs div { display: flex; flex-direction: column; }
+.report-figs span { font-size: 0.78rem; color: var(--ink-3); }
+.report-figs b { font-family: var(--serif); font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.report-figs small { font-size: 0.78rem; color: var(--ink-3); }
+.report-body p { font-size: 0.98rem; line-height: 1.8; margin-bottom: 0.7rem; }
+.report-body .bad { color: var(--tomato); }
+.week-line { padding: 0.6rem 0.85rem; background: var(--paper); border-left: 3px solid var(--mustard); font-size: 0.92rem !important; }
+.ledger tr.pick td { background: var(--leaf-soft); }
+.sub-title { font-family: var(--serif); font-weight: 700; margin-bottom: 0.5rem; }
+.routine { padding-left: 1.2rem; font-size: 0.92rem; }
+.routine li { padding: 0.2rem 0; }
+.routine li::marker { color: var(--tomato); font-weight: 700; }
+
+.ai-sheet { background: var(--paper); border-style: dashed; }
+.prompt { font-size: 0.8rem; line-height: 1.55; font-family: ui-monospace, 'D2Coding', Menlo, Consolas, monospace; background: var(--card); }
+.ai-answer {
+  margin-top: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--ink); border-radius: 3px;
+  white-space: pre-wrap; font-size: 0.92rem; line-height: 1.75; max-height: 520px; overflow-y: auto;
+}
+.ai-answer.loading { color: var(--ink-3); border-style: dashed; }
+.ai-answer.error { border-color: var(--tomato); color: var(--tomato); }
+.ledger tr.clickable { cursor: pointer; }
+.nat-box { margin: 1.2rem 0 1.4rem; padding-top: 1rem; border-top: 1px dashed var(--rule); }
+.nat-table td { padding: 0.45rem 0.4rem; }
+.nat-bar-col { width: 40%; white-space: nowrap; }
+.nat-bar { position: relative; display: inline-block; width: calc(100% - 3.2rem); height: 8px; background: var(--paper-2); vertical-align: middle; margin-right: 0.4rem; }
+.nat-bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.nat-bar > i { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--tomato); }

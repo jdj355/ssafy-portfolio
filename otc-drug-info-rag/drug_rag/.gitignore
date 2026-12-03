@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+chroma_db/
+logs/
+data/drugs_raw.json
+data/wiki_cache/
+data/collect_log.json
+
+# 제출용 압축 파일 (AI코어프로젝트2_..._성명.zip)
+*.zip
+
+# 편집기 · OS 설정
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit 비밀값 (st.secrets를 쓰게 될 경우)
+.streamlit/secrets.toml

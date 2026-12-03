@@ -1,0 +1,131 @@
+[
+  {
+    "userId": "ssafy",
+    "password": "ssafy1234",
+    "name": "김싸피",
+    "gender": "M",
+    "age": 26,
+    "height": 174,
+    "weight": 72,
+    "activity": "1.375",
+    "goal": "lose",
+    "smoking": "n",
+    "drinking": "y",
+    "diseaseList": [],
+    "phoneNumber": "010-1234-5678",
+    "email": "ssafy@example.com",
+    "address": "서울시 강남구 테헤란로 212",
+    "role": "member",
+    "following": [
+      "younghee",
+      "jimin"
+    ],
+    "delYn": "N",
+    "loginStatus": "N",
+    "regDate": "2026-10-02T09:00:00.000Z",
+    "modDate": "2026-10-02T09:00:00.000Z"
+  },
+  {
+    "userId": "cheolsu",
+    "password": "cheolsu123",
+    "name": "김철수",
+    "gender": "M",
+    "age": 29,
+    "height": 178,
+    "weight": 75,
+    "activity": "1.55",
+    "goal": "gain",
+    "smoking": "n",
+    "drinking": "n",
+    "diseaseList": [],
+    "phoneNumber": "",
+    "email": "",
+    "address": "",
+    "role": "member",
+    "following": [
+      "younghee"
+    ],
+    "delYn": "N",
+    "loginStatus": "N",
+    "regDate": "2026-10-02T09:00:00.000Z",
+    "modDate": "2026-10-02T09:00:00.000Z"
+  },
+  {
+    "userId": "younghee",
+    "password": "younghee123",
+    "name": "이영희",
+    "gender": "F",
+    "age": 31,
+    "height": 163,
+    "weight": 55,
+    "activity": "1.375",
+    "goal": "keep",
+    "smoking": "n",
+    "drinking": "n",
+    "diseaseList": [],
+    "phoneNumber": "",
+    "email": "",
+    "address": "",
+    "role": "member",
+    "following": [
+      "jimin",
+      "ssafy"
+    ],
+    "delYn": "N",
+    "loginStatus": "N",
+    "regDate": "2026-10-02T09:00:00.000Z",
+    "modDate": "2026-10-02T09:00:00.000Z"
+  },
+  {
+    "userId": "jimin",
+    "password": "jimin123",
+    "name": "박지민",
+    "gender": "F",
+    "age": 27,
+    "height": 160,
+    "weight": 52,
+    "activity": "1.55",
+    "goal": "lose",
+    "smoking": "n",
+    "drinking": "n",
+    "diseaseList": [],
+    "phoneNumber": "",
+    "email": "",
+    "address": "",
+    "role": "member",
+    "following": [
+      "younghee"
+    ],
+    "delYn": "N",
+    "loginStatus": "N",
+    "regDate": "2026-10-02T09:00:00.000Z",
+    "modDate": "2026-10-02T09:00:00.000Z"
+  },
+  {
+    "userId": "minsu",
+    "password": "minsu123",
+    "name": "최민수",
+    "gender": "M",
+    "age": 34,
+    "height": 172,
+    "weight": 82,
+    "activity": "1.2",
+    "goal": "sugar",
+    "smoking": "y",
+    "drinking": "y",
+    "diseaseList": [
+      "고혈압"
+    ],
+    "phoneNumber": "",
+    "email": "",
+    "address": "",
+    "role": "member",
+    "following": [
+      "younghee"
+    ],
+    "delYn": "N",
+    "loginStatus": "N",
+    "regDate": "2026-10-02T09:00:00.000Z",
+    "modDate": "2026-10-02T09:00:00.000Z"
+  }
+]

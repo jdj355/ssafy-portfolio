@@ -1,0 +1,35 @@
+/* 로그인 · 회원가입 · 내 정보 */
+
+.page-mid { max-width: 780px; }
+
+.form-block { border: 0; padding: 0; margin: 0 0 1.6rem; }
+.form-block legend {
+  font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: 0.45rem; margin-bottom: 1rem; width: 100%;
+}
+.legend-note { font-family: var(--sans); font-weight: 400; font-size: 0.8rem; color: var(--ink-3); margin-left: 0.4rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.ok-text { color: var(--leaf) !important; font-weight: 600; }
+
+.follow-count { display: flex; gap: 1.2rem; font-size: 0.9rem; color: var(--ink-2); }
+.follow-count a { color: var(--ink-2); text-decoration: none; }
+.follow-count a:hover { color: var(--ink); text-decoration: underline; }
+.follow-count b { color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 0.15rem; }
+
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.spec { padding: 0.7rem 0; border-bottom: 1px dashed var(--rule); }
+.spec:nth-child(odd):not(.wide) { padding-right: 0.8rem; }
+.spec.wide { grid-column: 1 / -1; }
+.spec:last-child { border-bottom: 0; }
+.spec span { display: block; font-size: 0.78rem; color: var(--ink-3); margin-bottom: 0.15rem; }
+.spec b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.spec b small { font-weight: 500; color: var(--ink-3); margin-left: 0.2rem; }
+.spec .dot { margin-left: 0.5rem; }
+.spec .dot:first-child { margin-left: 0; }
+
+.danger-zone { border-color: var(--tomato-soft); }
+.danger-zone .sheet-title { color: var(--tomato); }
+
+.file-table { font-size: 0.88rem; }
+.file-table td { padding: 0.45rem 0.4rem; }
+.file-table code { color: var(--ink); background: var(--paper-2); padding: 0 0.3rem; border-radius: 2px; font-size: 0.82rem; }
